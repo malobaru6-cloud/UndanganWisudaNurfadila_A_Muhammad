@@ -4,15 +4,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14251f">
 <title>Undangan Wisuda | Nurfadila A. Muhammad</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
 
 :root {
   --green: #17372d;
   --gold: #c7a45b;
   --cream: #f7f3e9;
+  --ink: #25332d;
 }
 
 * {
@@ -26,30 +28,75 @@ html {
 body {
   margin: 0;
   background: var(--cream);
-  color: #25332d;
+  color: var(--ink);
   font-family: 'DM Sans', sans-serif;
 }
 
-/* HALAMAN PEMBUKA */
+/* COVER FOTO */
 .hero {
   min-height: 100vh;
   display: grid;
   place-items: center;
   padding: 28px 18px;
-  background: linear-gradient(
-    145deg,
-    rgba(10,29,23,.94),
-    rgba(25,57,46,.88)
-  );
+  position: relative;
+  overflow: hidden;
   color: white;
   text-align: center;
+  background: #14251f;
 }
 
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+  z-index: 0;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8,24,19,.30) 0%,
+    rgba(8,24,19,.48) 42%,
+    rgba(8,24,19,.88) 100%
+  );
+  z-index: 1;
+}
+
+.hero:before,
+.hero:after {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border: 1px solid rgba(199,164,91,.35);
+  border-radius: 50%;
+  top: -170px;
+  left: -140px;
+  z-index: 2;
+}
+
+.hero:after {
+  top: auto;
+  left: auto;
+  right: -160px;
+  bottom: -180px;
+  width: 390px;
+  height: 390px;
+}
+
+/* KOTAK COVER */
 .frame {
+  position: relative;
+  z-index: 3;
   max-width: 720px;
   width: 100%;
   padding: 48px 24px;
-  border: 1px solid var(--gold);
+  border: 1px solid rgba(199,164,91,.65);
   outline: 1px solid rgba(199,164,91,.25);
   outline-offset: 8px;
 }
@@ -77,6 +124,7 @@ h1 {
   font-size: 12px;
   letter-spacing: 3px;
   text-transform: uppercase;
+  color: #e9dfc8;
 }
 
 .line {
@@ -93,8 +141,8 @@ h1 {
 
 .hero p {
   line-height: 1.8;
-  font-size: 14px;
   color: #e8e8df;
+  font-size: 14px;
 }
 
 .scroll {
@@ -104,6 +152,8 @@ h1 {
   text-decoration: none;
   border-bottom: 1px solid var(--gold);
   padding-bottom: 6px;
+  font-size: 12px;
+  letter-spacing: 2px;
 }
 
 /* BAGIAN UNDANGAN */
@@ -133,7 +183,7 @@ section {
 
 .intro {
   max-width: 620px;
-  margin: auto;
+  margin: 0 auto;
   color: #69736d;
   line-height: 1.9;
   font-size: 14px;
@@ -154,10 +204,10 @@ section {
 .detail {
   padding: 25px 14px;
   border: 1px solid #e7dfce;
-  background: white;
+  background: #fff;
 }
 
-.symbol {
+.detail .symbol {
   font-size: 23px;
   color: var(--gold);
 }
@@ -172,9 +222,10 @@ section {
   font-size: 13px;
   line-height: 1.7;
   color: #6e766f;
+  margin: 0;
 }
 
-/* LOKASI */
+/* LOKASI ACARA */
 .venue {
   background: #eae9df;
 }
@@ -190,6 +241,7 @@ section {
 .venue-card h3 {
   font: 600 30px 'Cormorant Garamond', serif;
   color: var(--green);
+  margin: 8px;
 }
 
 .map {
@@ -225,14 +277,17 @@ section {
   margin-top: 24px;
 }
 
+/* FOOTER */
 footer {
   text-align: center;
   background: #10251e;
   color: #b8c2b9;
   padding: 18px;
   font-size: 11px;
+  letter-spacing: 1px;
 }
 
+/* RESPONSIVE HP */
 @media(max-width:600px) {
   .frame {
     padding: 38px 16px;
@@ -240,6 +295,14 @@ footer {
 
   .detail-grid {
     grid-template-columns: 1fr;
+  }
+
+  .detail {
+    padding: 20px;
+  }
+
+  .cap {
+    font-size: 44px;
   }
 
   section {
@@ -251,8 +314,19 @@ footer {
 
 <body>
 
-<!-- PEMBUKA -->
+<!-- COVER -->
 <header class="hero">
+
+  <!-- FOTO WISUDAWATI -->
+  <img
+    class="hero-photo"
+    src="image.webp"
+    alt="Nurfadila A. Muhammad"
+  >
+
+  <!-- OVERLAY FOTO -->
+  <div class="hero-overlay"></div>
+
   <div class="frame">
 
     <div class="small">
@@ -261,7 +335,9 @@ footer {
 
     <div class="cap">✦</div>
 
-    <div class="sub">Undangan Wisuda</div>
+    <div class="sub">
+      Undangan Wisuda
+    </div>
 
     <h1>
       Nurfadila A.<br>
@@ -306,7 +382,7 @@ footer {
 
       Merupakan suatu kehormatan bagi kami apabila
       Bapak/Ibu/Saudara(i) berkenan hadir untuk
-      berbagi kebahagiaan dalam acara wisuda.
+      berbagi kebahagiaan dalam perayaan wisuda.
     </p>
 
   </div>
@@ -347,9 +423,7 @@ footer {
       <div class="detail">
         <div class="symbol">✧</div>
         <h3>Acara</h3>
-        <p>
-          Wisuda
-        </p>
+        <p>Wisuda</p>
       </div>
 
     </div>
@@ -381,9 +455,9 @@ footer {
 
       <a
         class="map"
-        href="https://maps.app.goo.gl/nLZjxVjHKhcVdQzM7"
         target="_blank"
         rel="noopener"
+        href="https://maps.app.goo.gl/nLZjxVjHKhcVdQzM7"
       >
         LIHAT LOKASI DI MAPS ↗
       </a>
@@ -396,7 +470,7 @@ footer {
 <section class="closing">
   <div class="wrap">
 
-    <div class="eyebrow">
+    <div class="eyebrow" style="color:#d8bd7c">
       With Gratitude
     </div>
 
